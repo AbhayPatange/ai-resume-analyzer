@@ -1,0 +1,121 @@
+[{
+  "Software Developer": {
+    "skills": [
+      "python",
+      "java",
+      "javascript",
+      "react",
+      "node.js",
+      "express",
+      "sql",
+      "mongodb",
+      "git",
+      "api",
+      "rest api",
+      "testing",
+      "debugging",
+      "algorithms",
+      "data structures"
+    ],
+    "experienceRequired": "0-3 years",
+    "category": "Development"
+  },
+  "Data Scientist": {
+    "skills": [
+      "python",
+      "machine learning",
+      "deep learning",
+      "tensorflow",
+      "pytorch",
+      "pandas",
+      "numpy",
+      "statistics",
+      "sql",
+      "data visualization",
+      "scikit-learn",
+      "jupyter",
+      "matplotlib",
+      "seaborn"
+    ],
+    "experienceRequired": "1-4 years",
+    "category": "Data Science"
+  },
+  "Web Developer": {
+    "skills": [
+      "html",
+      "css",
+      "javascript",
+      "react",
+      "angular",
+      "vue",
+      "node.js",
+      "mongodb",
+      "responsive design",
+      "bootstrap",
+      "tailwind",
+      "webpack",
+      "git",
+      "rest api"
+    ],
+    "experienceRequired": "0-3 years",
+    "category": "Development"
+  },
+  "AI/ML Engineer": {
+    "skills": [
+      "python",
+      "machine learning",
+      "deep learning",
+      "tensorflow",
+      "pytorch",
+      "nlp",
+      "computer vision",
+      "neural networks",
+      "keras",
+      "scikit-learn",
+      "opencv",
+      "transformers",
+      "model deployment"
+    ],
+    "experienceRequired": "1-5 years",
+    "category": "AI/ML"
+  },
+  "Full Stack Developer": {
+    "skills": [
+      "javascript",
+      "react",
+      "node.js",
+      "express",
+      "mongodb",
+      "sql",
+      "html",
+      "css",
+      "git",
+      "rest api",
+      "docker",
+      "aws",
+      "testing",
+      "agile"
+    ],
+    "experienceRequired": "1-4 years",
+    "category": "Development"
+  },
+  "DevOps Engineer": {
+    "skills": [
+      "docker",
+      "kubernetes",
+      "jenkins",
+      "git",
+      "aws",
+      "azure",
+      "linux",
+      "shell scripting",
+      "ci/cd",
+      "terraform",
+      "ansible",
+      "monitoring",
+      "python"
+    ],
+    "experienceRequired": "2-5 years",
+    "category": "DevOps"
+  }
+}]
