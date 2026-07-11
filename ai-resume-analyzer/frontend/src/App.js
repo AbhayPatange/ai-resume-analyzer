@@ -1,6 +1,6 @@
 // App.js - main app component
 import React, { useState } from 'react';
-import { FileText, BarChart3, Briefcase, Award, Download } from 'lucide-react';
+import { FileText, BarChart3, Briefcase, Award, Download, Shield, Sparkles } from 'lucide-react';
 import FileUpload from './components/FileUpload';
 import AnalysisResult from './components/AnalysisResult';
 import JobRecommendations from './components/JobRecommendations';
@@ -73,26 +73,24 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-      {/* Header */}
-      <header className="bg-white shadow-md">
-        <div className="container mx-auto px-4 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <FileText className="w-8 h-8 text-blue-600" />
+    <div className="app-premium">
+      {/* Premium Navigation */}
+      <header className="premium-nav">
+        <div className="container-premium">
+          <div className="nav-content">
+            <div className="nav-brand">
+              <div className="nav-icon-wrapper">
+                <Sparkles className="nav-icon" />
+              </div>
               <div>
-                <h1 className="text-2xl font-bold text-gray-800">
-                  AI Resume Analyzer
-                </h1>
-                <p className="text-sm text-gray-600">
-                  Get ATS-ready with AI-powered insights
-                </p>
+                <h1 className="nav-title">AI Resume Analyzer</h1>
+                <p className="nav-tagline">AI-Powered Career Optimization</p>
               </div>
             </div>
             {analysisData && (
               <button
                 onClick={handleReset}
-                className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors"
+                className="btn-nav-reset"
               >
                 Analyze New Resume
               </button>
@@ -102,145 +100,143 @@ function App() {
       </header>
 
       {/* Main Content */}
-      <main className="container mx-auto px-4 py-8">
+      <main className="main-premium">
         {!analysisData ? (
-          /* Upload Section */
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-gray-800 mb-3">
-                Upload Your Resume
-              </h2>
-              <p className="text-gray-600">
-                Get instant feedback on your resume and discover matching job opportunities
-              </p>
-            </div>
-
-            <FileUpload 
-              onFileSelect={handleFileSelect} 
-              isLoading={isLoading}
-            />
-
-            {selectedFile && !isLoading && (
-              <div className="mt-6 text-center">
-                <button
-                  onClick={handleAnalyze}
-                  className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold text-lg shadow-lg"
-                >
-                  Analyze Resume
-                </button>
-              </div>
-            )}
-
-            {error && (
-              <div className="mt-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-center">
-                {error}
-              </div>
-            )}
-
-            {/* Features Section */}
-            <div className="mt-16 grid md:grid-cols-3 gap-6">
-              <div className="bg-white p-6 rounded-lg shadow-md text-center">
-                <BarChart3 className="w-12 h-12 text-blue-600 mx-auto mb-3" />
-                <h3 className="font-semibold text-gray-800 mb-2">ATS Score</h3>
-                <p className="text-sm text-gray-600">
-                  Get a comprehensive ATS compatibility score for your resume
+          <div className="hero-section">
+            <div className="container-premium">
+              {/* Hero Content */}
+              <div className="hero-content">
+                <h2 className="hero-title">
+                  Optimize Your Resume With <span className="gradient-text">AI Precision</span>
+                </h2>
+                <p className="hero-subtitle">
+                  Upload your resume and get actionable insights to boost your job success.
                 </p>
               </div>
 
-              <div className="bg-white p-6 rounded-lg shadow-md text-center">
-                <Briefcase className="w-12 h-12 text-green-600 mx-auto mb-3" />
-                <h3 className="font-semibold text-gray-800 mb-2">Job Matching</h3>
-                <p className="text-sm text-gray-600">
-                  Discover the best job roles that match your skills
-                </p>
+              {/* Trust Badge */}
+              <div className="trust-badge">
+                <Shield className="trust-icon" />
+                <span>Secured Uploads — No Data Shared</span>
               </div>
 
-              <div className="bg-white p-6 rounded-lg shadow-md text-center">
-                <Award className="w-12 h-12 text-purple-600 mx-auto mb-3" />
-                <h3 className="font-semibold text-gray-800 mb-2">Skill Analysis</h3>
-                <p className="text-sm text-gray-600">
-                  Identify skill gaps and get improvement suggestions
-                </p>
+              {/* Central Upload Card */}
+              <div className="upload-section">
+                <FileUpload 
+                  onFileSelect={handleFileSelect} 
+                  isLoading={isLoading}
+                />
+
+                {selectedFile && !isLoading && (
+                  <div className="cta-container">
+                    <button
+                      onClick={handleAnalyze}
+                      className="btn-primary-premium"
+                    >
+                      <Sparkles className="btn-icon" />
+                      Get AI Resume Insights
+                    </button>
+                  </div>
+                )}
+
+                {error && (
+                  <div className="error-premium">
+                    <span>{error}</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Feature Cards */}
+              <div className="features-grid">
+                <div className="feature-card-premium">
+                  <div className="feature-icon-wrapper feature-icon-blue">
+                    <BarChart3 className="feature-icon" />
+                  </div>
+                  <h3 className="feature-title">ATS Compatibility Score</h3>
+                  <p className="feature-description">
+                    Get a comprehensive ATS compatibility score that shows how well your resume performs in applicant tracking systems.
+                  </p>
+                </div>
+
+                <div className="feature-card-premium">
+                  <div className="feature-icon-wrapper feature-icon-indigo">
+                    <Briefcase className="feature-icon" />
+                  </div>
+                  <h3 className="feature-title">Smart Job Match</h3>
+                  <p className="feature-description">
+                    Discover the best job roles that align with your skills and experience, ranked by match percentage.
+                  </p>
+                </div>
+
+                <div className="feature-card-premium">
+                  <div className="feature-icon-wrapper feature-icon-purple">
+                    <Award className="feature-icon" />
+                  </div>
+                  <h3 className="feature-title">Skill Gap Insights</h3>
+                  <p className="feature-description">
+                    Identify skill gaps and receive personalized suggestions to improve your resume's competitiveness.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         ) : (
           /* Results Section */
-          <div>
-            {/* Tabs */}
-            <div className="bg-white rounded-lg shadow-md mb-6 overflow-hidden">
-              <div className="flex border-b">
+          <div className="results-section">
+            <div className="container-premium">
+              {/* Premium Tabs */}
+              <div className="tabs-premium">
                 <button
                   onClick={() => setActiveTab('overview')}
-                  className={`flex-1 px-6 py-4 font-semibold transition-colors ${
-                    activeTab === 'overview'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-white text-gray-600 hover:bg-gray-50'
-                  }`}
+                  className={`tab-premium ${activeTab === 'overview' ? 'tab-active' : ''}`}
                 >
-                  <div className="flex items-center justify-center gap-2">
-                    <BarChart3 className="w-5 h-5" />
-                    Overview
-                  </div>
+                  <BarChart3 className="tab-icon" />
+                  <span>Overview</span>
+                  {activeTab === 'overview' && <div className="tab-indicator-premium" />}
                 </button>
 
                 <button
                   onClick={() => setActiveTab('jobs')}
-                  className={`flex-1 px-6 py-4 font-semibold transition-colors ${
-                    activeTab === 'jobs'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-white text-gray-600 hover:bg-gray-50'
-                  }`}
+                  className={`tab-premium ${activeTab === 'jobs' ? 'tab-active' : ''}`}
                 >
-                  <div className="flex items-center justify-center gap-2">
-                    <Briefcase className="w-5 h-5" />
-                    Job Matches
-                  </div>
+                  <Briefcase className="tab-icon" />
+                  <span>Job Matches</span>
+                  {activeTab === 'jobs' && <div className="tab-indicator-premium" />}
                 </button>
 
                 <button
                   onClick={() => setActiveTab('suggestions')}
-                  className={`flex-1 px-6 py-4 font-semibold transition-colors ${
-                    activeTab === 'suggestions'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-white text-gray-600 hover:bg-gray-50'
-                  }`}
+                  className={`tab-premium ${activeTab === 'suggestions' ? 'tab-active' : ''}`}
                 >
-                  <div className="flex items-center justify-center gap-2">
-                    <Award className="w-5 h-5" />
-                    Suggestions
-                  </div>
+                  <Award className="tab-icon" />
+                  <span>Suggestions</span>
+                  {activeTab === 'suggestions' && <div className="tab-indicator-premium" />}
                 </button>
 
                 <button
                   onClick={() => setActiveTab('portfolio')}
-                  className={`flex-1 px-6 py-4 font-semibold transition-colors ${
-                    activeTab === 'portfolio'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-white text-gray-600 hover:bg-gray-50'
-                  }`}
+                  className={`tab-premium ${activeTab === 'portfolio' ? 'tab-active' : ''}`}
                 >
-                  <div className="flex items-center justify-center gap-2">
-                    <Download className="w-5 h-5" />
-                    Portfolio
-                  </div>
+                  <Download className="tab-icon" />
+                  <span>Portfolio</span>
+                  {activeTab === 'portfolio' && <div className="tab-indicator-premium" />}
                 </button>
               </div>
-            </div>
 
-            {/* Tab Content */}
-            <div className="animate-fadeIn">
-              {renderTabContent()}
+              {/* Tab Content */}
+              <div className="tab-content-premium">
+                {renderTabContent()}
+              </div>
             </div>
           </div>
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="bg-white mt-16 py-6 border-t">
-        <div className="container mx-auto px-4 text-center text-gray-600 text-sm">
-          <p>© 2025 AI Resume Analyzer | Jain College of Engineering</p>
-          <p className="mt-1">Developed by Abhay S Patange & Samiksha Desai</p>
+      {/* Premium Footer */}
+      <footer className="footer-premium">
+        <div className="container-premium">
+          <p className="footer-text">© 2025 AI Resume Analyzer · Jain College of Engineering</p>
+          <p className="footer-text-secondary">Developed by Abhay Patange & Samiksha Desai</p>
         </div>
       </footer>
     </div>

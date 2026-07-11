@@ -1,6 +1,6 @@
-// FileUpload component
+// FileUpload component - Premium Design
 import React, { useState } from 'react';
-import { Upload, FileText, AlertCircle } from 'lucide-react';
+import { Upload, FileText, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 const FileUpload = ({ onFileSelect, isLoading }) => {
   const [dragActive, setDragActive] = useState(false);
@@ -61,13 +61,9 @@ const FileUpload = ({ onFileSelect, isLoading }) => {
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <div className="upload-premium-wrapper">
       <div
-        className={`border-2 border-dashed rounded-lg p-8 text-center transition-all ${
-          dragActive 
-            ? 'border-blue-500 bg-blue-50' 
-            : 'border-gray-300 hover:border-gray-400'
-        } ${isLoading ? 'opacity-50 pointer-events-none' : ''}`}
+        className={`upload-zone-premium ${dragActive ? 'upload-zone-drag' : ''} ${selectedFile ? 'upload-zone-selected' : ''} ${isLoading ? 'upload-zone-loading' : ''}`}
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
         onDragOver={handleDrag}
@@ -84,48 +80,72 @@ const FileUpload = ({ onFileSelect, isLoading }) => {
 
         <label
           htmlFor="resume-upload"
-          className="cursor-pointer flex flex-col items-center"
+          className="upload-label-premium"
         >
-          <div className="mb-4">
+          <div className="upload-icon-wrapper">
             {selectedFile ? (
-              <FileText className="w-16 h-16 text-blue-500 mx-auto" />
+              <div className="upload-icon-success">
+                <CheckCircle2 className="upload-icon" />
+              </div>
             ) : (
-              <Upload className="w-16 h-16 text-gray-400 mx-auto" />
+              <div className="upload-icon-default">
+                <Upload className="upload-icon" />
+              </div>
             )}
           </div>
 
-          <h3 className="text-xl font-semibold text-gray-700 mb-2">
-            {selectedFile ? selectedFile.name : 'Upload Your Resume'}
-          </h3>
+          <div className="upload-content">
+            {selectedFile ? (
+              <>
+                <h3 className="upload-title-premium">
+                  {selectedFile.name}
+                </h3>
+                <p className="upload-size">
+                  {(selectedFile.size / 1024).toFixed(2)} KB
+                </p>
+              </>
+            ) : (
+              <>
+                <h3 className="upload-title-premium">
+                  Drag & drop your resume here
+                </h3>
+                <p className="upload-subtitle">
+                  or click to browse files
+                </p>
+              </>
+            )}
+          </div>
 
-          <p className="text-gray-500 mb-4">
-            {selectedFile 
-              ? `Size: ${(selectedFile.size / 1024).toFixed(2)} KB`
-              : 'Drag and drop or click to browse'
-            }
-          </p>
-
-          <div className="flex gap-2 text-sm text-gray-400">
-            <span>📄 PDF</span>
-            <span>•</span>
-            <span>📝 DOCX</span>
-            <span>•</span>
-            <span>Max 5MB</span>
+          <div className="upload-file-types">
+            <span className="file-type-badge">PDF</span>
+            <span className="file-type-separator">•</span>
+            <span className="file-type-badge">DOCX</span>
+            <span className="file-type-separator">•</span>
+            <span className="file-type-badge">Max 5MB</span>
           </div>
         </label>
+
+        {/* Glow effect overlay */}
+        {dragActive && (
+          <div className="upload-glow-overlay" />
+        )}
       </div>
 
       {error && (
-        <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg flex items-center gap-2 text-red-700">
-          <AlertCircle className="w-5 h-5" />
+        <div className="error-premium-upload">
+          <AlertCircle className="error-icon" />
           <span>{error}</span>
         </div>
       )}
 
       {isLoading && (
-        <div className="mt-4 text-center">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-blue-500 border-t-transparent"></div>
-          <p className="mt-2 text-gray-600">Analyzing your resume...</p>
+        <div className="loading-premium">
+          <div className="loading-spinner-premium">
+            <div className="spinner-ring"></div>
+            <div className="spinner-ring"></div>
+            <div className="spinner-ring"></div>
+          </div>
+          <p className="loading-text">Analyzing your resume with AI...</p>
         </div>
       )}
     </div>
