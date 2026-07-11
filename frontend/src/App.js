@@ -1,6 +1,6 @@
 // App.js - main app component
 import React, { useState } from 'react';
-import { FileText, BarChart3, Briefcase, Award, Download, Shield, Sparkles } from 'lucide-react';
+import { BarChart3, Briefcase, Award, Download, Shield, Sparkles } from 'lucide-react';
 import FileUpload from './components/FileUpload';
 import AnalysisResult from './components/AnalysisResult';
 import JobRecommendations from './components/JobRecommendations';
