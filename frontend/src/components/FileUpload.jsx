@@ -1,6 +1,6 @@
 // FileUpload component - Premium Design
 import React, { useState } from 'react';
-import { Upload, FileText, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Upload, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 const FileUpload = ({ onFileSelect, isLoading }) => {
   const [dragActive, setDragActive] = useState(false);
