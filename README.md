@@ -67,11 +67,11 @@ AI-Resume-Analyzer/
 ### Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/AI-Resume-Analyzer.git
+git clone https://github.com/AbhayPatange/ai-resume-analyzer.git
 ```
 
 ```bash
-cd AI-Resume-Analyzer
+cd ai-resume-analyzer
 ```
 
 ---
