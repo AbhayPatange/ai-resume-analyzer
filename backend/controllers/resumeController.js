@@ -112,7 +112,8 @@ const analyzeResume = async (req, res) => {
 function extractTextFromFile(filePath) {
   return new Promise((resolve, reject) => {
     const pythonScript = path.join(__dirname, '../utils/textExtractor.py');
-    const python = spawn(process.env.PYTHON_COMMAND || 'python3', [pythonScript, filePath]);
+    const venvPython = path.join(__dirname, '../.venv/bin/python');
+    const python = spawn(process.env.PYTHON_COMMAND || (fs.existsSync(venvPython) ? venvPython : 'python3'), [pythonScript, filePath]);
 
     let dataString = '';
     let errorString = '';
