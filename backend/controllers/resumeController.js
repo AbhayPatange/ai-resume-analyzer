@@ -9,12 +9,12 @@ const { calculateATSScore, identifyAreas } = require('../utils/scoreCalculator')
  * Analyze uploaded resume
  */
 const analyzeResume = async (req, res) => {
+  const filePath = req.file?.path;
   try {
     if (!req.file) {
       return res.status(400).json({ error: 'No file uploaded' });
     }
 
-    const filePath = req.file.path;
     const fileName = req.file.originalname;
 
     console.log('📄 Processing file:', fileName);
@@ -73,9 +73,6 @@ const analyzeResume = async (req, res) => {
     await resumeRecord.save();
     console.log('✅ Resume saved to database');
 
-    // Step 8: Clean up uploaded file
-    fs.unlinkSync(filePath);
-
     // Step 9: Send response
     res.json({
       success: true,
@@ -101,6 +98,11 @@ const analyzeResume = async (req, res) => {
       error: 'Failed to analyze resume',
       details: error.message 
     });
+  } finally {
+    if (filePath) {
+      try { await fs.promises.unlink(filePath); }
+      catch (error) { if (error.code !== 'ENOENT') console.error('Failed to remove upload:', error.message); }
+    }
   }
 };
 
@@ -110,7 +112,7 @@ const analyzeResume = async (req, res) => {
 function extractTextFromFile(filePath) {
   return new Promise((resolve, reject) => {
     const pythonScript = path.join(__dirname, '../utils/textExtractor.py');
-    const python = spawn('python', [pythonScript, filePath]);
+    const python = spawn(process.env.PYTHON_COMMAND || 'python3', [pythonScript, filePath]);
 
     let dataString = '';
     let errorString = '';
@@ -123,15 +125,17 @@ function extractTextFromFile(filePath) {
       errorString += data.toString();
     });
 
+    python.on('error', (error) => reject(new Error(`Could not start text extractor: ${error.message}`)));
+
     python.on('close', (code) => {
       if (code !== 0) {
-        reject({ error: `Python script error: ${errorString}` });
+        reject(new Error(`Python script error: ${errorString || `exit code ${code}`}`));
       } else {
         try {
           const result = JSON.parse(dataString);
           resolve(result);
         } catch (e) {
-          reject({ error: 'Failed to parse extraction result' });
+          reject(new Error('Failed to parse extraction result'));
         }
       }
     });

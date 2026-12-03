@@ -148,6 +148,13 @@ npm start
 
 Deploy on Render
 
+For PDF and DOCX extraction, deploy the backend as a Docker web service with
+`backend` as its root directory. The Dockerfile installs Node.js, Python, and
+the Python packages listed in `backend/requirements.txt`. Use the Dockerfile's
+default start command. A Node-only service running `npm install` does not
+install the Python dependencies. Set the existing MongoDB connection string
+in the service environment; never commit credentials.
+
 Environment Variables
 
 ```
