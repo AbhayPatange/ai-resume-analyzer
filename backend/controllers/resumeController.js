@@ -55,7 +55,7 @@ const analyzeResume = async (req, res) => {
     const resumeRecord = new Resume({
       fileName,
       extractedText: extractedData.text,
-      candidateName: extractCandidateName(extractedData.text),
+      candidateName: extractedData.name || extractCandidateName(extractedData.text),
       email: extractedData.email,
       phone: extractedData.phone,
       skills: resumeSkills,

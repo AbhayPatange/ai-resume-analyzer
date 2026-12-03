@@ -221,6 +221,13 @@ def extract_name_strong(text, email=None, debug=False):
     lines = [l.rstrip() for l in text.replace('\r\n', '\n').replace('\r', '\n').split('\n')]
     nonempty = [l.strip() for l in lines if l.strip()]
 
+    # Names normally appear at the top; prefer a plausible leading name over
+    # similarly formatted headings found later in education or experience.
+    for line in nonempty[:5]:
+        words = re.findall(r"[A-Za-z']+", line)
+        if 2 <= len(words) <= 4 and _score_name_candidate(line) > 0:
+            return _clean_candidate(line)
+
     # 0) Absolute-first rule: heading token followed by short TitleCase name on next non-empty line.
     heading_regex = re.compile(r'(?i)\b(?:summary|profile|about|personal|contact)\b')
     # Walk through raw lines (not lowercased) and find heading occurrences, even if glued to previous word.
